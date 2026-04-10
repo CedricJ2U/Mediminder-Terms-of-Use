@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — MediMinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0d1117;
+      --ink-soft:   #3b4554;
+      --ink-muted:  #6b7a90;
+      --paper:      #faf9f6;
+      --paper-warm: #f0ede6;
+      --rule:       #ddd8cf;
+      --accent:     #5b4fcf;
+      --accent-2:   #3ecfae;
+      --pill-bg:    #ede9ff;
+      --pill-text:  #4035a8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      min-height: 100vh;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative; z-index: 1;
+      background: var(--ink);
+      color: #fff;
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+    }
+
+    .header-inner {
+      max-width: 860px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      padding: 3.5rem 0 3rem;
+    }
+
+    .logo-row {
+      display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem; color: #fff; letter-spacing: -0.01em;
+    }
+
+    .doc-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent-2);
+      margin-bottom: 1rem;
+    }
+
+    .doc-label::before {
+      content: ''; display: inline-block;
+      width: 18px; height: 1.5px; background: var(--accent-2);
+    }
+
+    header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.08; letter-spacing: -0.03em;
+      font-weight: 400; color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    header h1 em {
+      font-style: italic; color: rgba(255,255,255,0.5);
+    }
+
+    .header-meta {
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+      font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    }
+
+    .header-meta span { display: flex; align-items: center; gap: 0.35rem; }
+
+    /* ── Layout ── */
+    .page-wrap {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 0 auto;
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+    }
+
+    /* ── TOC ── */
+    .toc-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+      margin: 3rem 0;
+    }
+
+    .toc-card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem; font-weight: 400;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--ink-muted); margin-bottom: 1rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      columns: 2; column-gap: 2rem;
+    }
+
+    @media (max-width: 560px) { .toc-list { columns: 1; } }
+
+    .toc-list li { margin-bottom: 0.45rem; break-inside: avoid; }
+
+    .toc-list a {
+      text-decoration: none; color: var(--accent);
+      font-size: 0.88rem; font-weight: 500;
+      transition: opacity 0.15s;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+
+    .toc-list a::before {
+      content: '→'; font-size: 0.75rem; opacity: 0.5;
+    }
+
+    .toc-list a:hover { opacity: 0.65; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 3rem 0 0;
+      border-top: 1px solid var(--rule);
+      margin-top: 3rem;
+    }
+
+    .section:first-of-type { border-top: none; }
+
+    .section-header {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem;
+    }
+
+    .section-num {
+      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--pill-bg); color: var(--pill-text);
+      font-size: 0.78rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 0.3rem;
+    }
+
+    .section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 400; line-height: 1.2;
+      letter-spacing: -0.02em; color: var(--ink);
+    }
+
+    .section p {
+      color: var(--ink-soft); font-size: 0.97rem;
+      margin-bottom: 1rem; max-width: 680px;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    ul.styled {
+      list-style: none; padding: 0; margin: 1rem 0 1rem 0;
+    }
+
+    ul.styled li {
+      position: relative; padding-left: 1.4rem;
+      color: var(--ink-soft); font-size: 0.97rem;
+      margin-bottom: 0.55rem;
+    }
+
+    ul.styled li::before {
+      content: '·'; position: absolute; left: 0.3rem;
+      color: var(--accent); font-size: 1.4rem; line-height: 1;
+      top: 0.08rem;
+    }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: 10px; padding: 1.1rem 1.4rem;
+      margin: 1.5rem 0; font-size: 0.92rem;
+      display: flex; gap: 0.75rem; align-items: flex-start;
+    }
+
+    .callout-icon { flex-shrink: 0; font-size: 1.1rem; margin-top: 0.05rem; }
+    .callout p { margin: 0; }
+
+    .callout.info   { background: #eef2ff; border-left: 3px solid var(--accent); }
+    .callout.info p { color: var(--pill-text); }
+
+    .callout.warn   { background: #fff7ed; border-left: 3px solid #f97316; }
+    .callout.warn p { color: #7c3a0e; }
+
+    .callout.danger { background: #fef2f2; border-left: 3px solid #ef4444; }
+    .callout.danger p { color: #7f1d1d; }
+
+    /* ── Contact card ── */
+    .contact-card {
+      background: var(--ink); color: #fff;
+      border-radius: 16px; padding: 2.5rem;
+      margin: 3rem 0;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .contact-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem; font-weight: 400; margin-bottom: 0.35rem;
+    }
+
+    .contact-card p { font-size: 0.88rem; color: rgba(255,255,255,0.55); }
+
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff; text-decoration: none;
+      padding: 0.7rem 1.4rem; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600;
+      white-space: nowrap; transition: opacity 0.15s;
+    }
+
+    .contact-link:hover { opacity: 0.85; }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--rule);
+      padding: 2.5rem clamp(1.5rem, 6vw, 5rem);
+      text-align: center;
+      color: var(--ink-muted); font-size: 0.82rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Sticky nav ── */
+    .sticky-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,249,246,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.75rem clamp(1.5rem, 6vw, 5rem);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .sticky-nav .logo-mini {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem; color: var(--ink);
+      text-decoration: none;
+    }
+
+    .sticky-nav .sep { color: var(--rule); }
+    .sticky-nav .doc-mini { font-size: 0.82rem; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a class="logo-row" href="#">
+        <div class="logo-icon">💊</div>
+        <span class="logo-name">MediMinder</span>
+      </a>
+      <div class="doc-label">Legal Document</div>
+      <h1>Terms <em>of</em> Use</h1>
+      <div class="header-meta">
+        <span>📅 Effective: April 10, 2026</span>
+        <span>📝 Last updated: April 10, 2026</span>
+        <span>📍 Philippines</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky nav -->
+  <nav class="sticky-nav">
+    <a class="logo-mini" href="#">MediMinder</a>
+    <span class="sep">·</span>
+    <span class="doc-mini">Terms of Use</span>
+  </nav>
+
+  <!-- Page content -->
+  <main class="page-wrap">
+
+    <!-- Intro -->
+    <div class="section reveal" style="border-top:none; margin-top:2.5rem; padding-top:0;">
+      <p>Welcome to <strong>MediMinder</strong>. By downloading, installing, or using our mobile application, you agree to be bound by these Terms of Use ("Terms"). Please read them carefully. If you do not agree, you may not use MediMinder.</p>
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <p><strong>MediMinder is a medication management and adherence tracking tool — not a medical device or substitute for professional healthcare advice.</strong> Always consult a qualified healthcare professional for medical decisions.</p>
+      </div>
+    </div>
+
+    <!-- Table of contents -->
+    <div class="toc-card reveal">
+      <h2>Contents</h2>
+      <ul class="toc-list">
+        <li><a href="#s1">1. Acceptance of Terms</a></li>
+        <li><a href="#s2">2. Eligibility</a></li>
+        <li><a href="#s3">3. Description of Service</a></li>
+        <li><a href="#s4">4. Medical Disclaimer</a></li>
+        <li><a href="#s5">5. User Accounts</a></li>
+        <li><a href="#s6">6. Caregiver & Patient Connections</a></li>
+        <li><a href="#s7">7. AI Companion (MedCompanion)</a></li>
+        <li><a href="#s8">8. Medication Data & Notifications</a></li>
+        <li><a href="#s9">9. Prohibited Conduct</a></li>
+        <li><a href="#s10">10. Intellectual Property</a></li>
+        <li><a href="#s11">11. Privacy</a></li>
+        <li><a href="#s12">12. Third-Party Services</a></li>
+        <li><a href="#s13">13. Disclaimers</a></li>
+        <li><a href="#s14">14. Limitation of Liability</a></li>
+        <li><a href="#s15">15. Indemnification</a></li>
+        <li><a href="#s16">16. Changes to Terms</a></li>
+        <li><a href="#s17">17. Governing Law</a></li>
+        <li><a href="#s18">18. Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Section 1 -->
+    <div class="section reveal" id="s1">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2>Acceptance of Terms</h2>
+      </div>
+      <p>By accessing or using MediMinder (the "App"), you confirm that you have read, understood, and agree to these Terms and our <a href="https://tinapaynamainit.github.io/mediminder-privacy/" style="color:var(--accent)">Privacy Policy</a>. These Terms constitute a legally binding agreement between you ("User") and MediMinder ("we," "us," or "our").</p>
+      <p>If you are using the App on behalf of another individual (e.g., as a caregiver), you represent that you have the authority to accept these Terms on that person's behalf.</p>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section reveal" id="s2">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2>Eligibility</h2>
+      </div>
+      <p>You must be at least <strong>13 years of age</strong> to use MediMinder. By using the App, you represent that you meet this requirement. If you are under 18, you should only use the App with the involvement and consent of a parent or legal guardian.</p>
+      <p>The App is intended for use in the <strong>Republic of the Philippines</strong> and is designed to comply with applicable Philippine law, including the Data Privacy Act of 2012 (Republic Act No. 10173).</p>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section reveal" id="s3">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2>Description of Service</h2>
+      </div>
+      <p>MediMinder is a personal medication management application that provides:</p>
+      <ul class="styled">
+        <li>Medication scheduling and daily reminder notifications</li>
+        <li>Medication adherence tracking and analytics</li>
+        <li>Medicine cabinet inventory management (stock tracking, expiry alerts)</li>
+        <li>Safety information including drug interaction checks and disposal guidance</li>
+        <li>Caregiver–patient connection features via QR code</li>
+        <li>An AI-powered health assistant ("MedCompanion") powered by Google Gemini</li>
+        <li>Streak tracking and wellness insights</li>
+      </ul>
+      <p>We reserve the right to modify, suspend, or discontinue any feature at any time without prior notice.</p>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="section reveal" id="s4">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2>Medical Disclaimer</h2>
+      </div>
+      <div class="callout danger">
+        <span class="callout-icon">🚨</span>
+        <p><strong>MediMinder is NOT a medical device and does NOT provide medical advice, diagnosis, or treatment.</strong> All content within the App — including AI-generated responses, drug interaction alerts, and dosage information — is for informational and organizational purposes only.</p>
+      </div>
+      <p>You should always:</p>
+      <ul class="styled">
+        <li>Consult a licensed physician, pharmacist, or healthcare professional before making any medication decisions</li>
+        <li>Not rely solely on App notifications to manage critical medications</li>
+        <li>Seek emergency medical assistance immediately in case of a medical emergency</li>
+        <li>Verify all medication information independently with your healthcare provider</li>
+      </ul>
+      <p>Drug interaction checks and allergy alerts within the App are based on a limited reference database and <strong>are not exhaustive or clinically validated</strong>. They do not replace professional pharmacist review.</p>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section reveal" id="s5">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2>User Accounts</h2>
+      </div>
+      <p>To use most features of MediMinder, you must create an account using a valid email address and password. You agree to:</p>
+      <ul class="styled">
+        <li>Provide accurate and complete registration information</li>
+        <li>Maintain the security of your password and not share your login credentials</li>
+        <li>Notify us immediately of any unauthorized use of your account</li>
+        <li>Accept responsibility for all activities that occur under your account</li>
+        <li>Use only one account per person</li>
+      </ul>
+      <p>We reserve the right to suspend or terminate accounts that violate these Terms, exhibit suspicious activity, or remain inactive for an extended period.</p>
+    </div>
+
+    <!-- Section 6 -->
+    <div class="section reveal" id="s6">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2>Caregiver &amp; Patient Connections</h2>
+      </div>
+      <p>MediMinder allows patients to share medication information with caregivers via a QR code system. By using this feature:</p>
+      <ul class="styled">
+        <li><strong>Patients</strong> expressly consent to allow connected caregivers to view their medication schedules, adherence history, and related data</li>
+        <li><strong>Caregivers</strong> may only view patient data — they cannot add, edit, delete, or log medications on behalf of a patient</li>
+        <li>Either party may terminate a connection at any time from the Profile screen</li>
+        <li>You must only connect with individuals who have given you explicit permission to view their health information</li>
+        <li>Using the caregiver feature to access another person's data without their consent may violate the Data Privacy Act of 2012 and other applicable laws</li>
+      </ul>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p>Never share your QR connection code or 6-character code with individuals you do not fully trust. You are responsible for who you grant access to your medication data.</p>
+      </div>
+    </div>
+
+    <!-- Section 7 -->
+    <div class="section reveal" id="s7">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2>AI Companion (MedCompanion)</h2>
+      </div>
+      <p>MediMinder includes an AI-powered assistant called <strong>MedCompanion</strong>, powered by Google Gemini. By using this feature, you acknowledge that:</p>
+      <ul class="styled">
+        <li>MedCompanion provides general health information only and is <strong>not a licensed medical professional</strong></li>
+        <li>AI responses may be inaccurate, incomplete, or outdated — always verify important information with a healthcare provider</li>
+        <li>Your conversations may be processed by Google's Gemini API in accordance with <a href="https://policies.google.com/privacy" style="color:var(--accent)" target="_blank">Google's Privacy Policy</a></li>
+        <li>Do not share sensitive personal, financial, or government-issued identification information in the chat</li>
+        <li>MedCompanion is not a crisis or emergency service — if you are experiencing a medical emergency, call <strong>911 or your local emergency number immediately</strong></li>
+      </ul>
+      <p>Chat history is stored locally per session and can be cleared by the user at any time.</p>
+    </div>
+
+    <!-- Section 8 -->
+    <div class="section reveal" id="s8">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2>Medication Data &amp; Notifications</h2>
+      </div>
+      <p>MediMinder stores your medication data (names, dosages, schedules, logs) in our Supabase-backed database. You acknowledge that:</p>
+      <ul class="styled">
+        <li>Push notifications require device-level permission and are dependent on your device's OS and settings</li>
+        <li>We do not guarantee that notifications will be delivered at the exact scheduled time on all devices</li>
+        <li>You should not rely exclusively on App notifications for life-critical medication regimens</li>
+        <li>Missed dose auto-detection is approximate and based on Philippine Standard Time (UTC+8)</li>
+        <li>Inventory tracking features (pill counts, refill alerts) are advisory only</li>
+      </ul>
+    </div>
+
+    <!-- Section 9 -->
+    <div class="section reveal" id="s9">
+      <div class="section-header">
+        <div class="section-num">09</div>
+        <h2>Prohibited Conduct</h2>
+      </div>
+      <p>You agree not to use MediMinder to:</p>
+      <ul class="styled">
+        <li>Access or attempt to access another user's account without authorization</li>
+        <li>Connect to another person's medication data without their explicit consent</li>
+        <li>Reverse engineer, decompile, or attempt to extract the App's source code</li>
+        <li>Use the App for any unlawful purpose, including facilitating drug trafficking or misuse</li>
+        <li>Upload malicious code, scripts, or content that could harm the App or other users</li>
+        <li>Scrape, harvest, or collect other users' data through automated means</li>
+        <li>Impersonate any person or entity</li>
+        <li>Interfere with or disrupt the App's servers or infrastructure</li>
+        <li>Attempt to gain unauthorized access to any portion of our backend systems</li>
+      </ul>
+    </div>
+
+    <!-- Section 10 -->
+    <div class="section reveal" id="s10">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Intellectual Property</h2>
+      </div>
+      <p>All content, features, design elements, branding, and code within MediMinder are the exclusive property of MediMinder and its developers, protected under applicable intellectual property laws.</p>
+      <p>You are granted a limited, non-exclusive, non-transferable, revocable license to use the App solely for your personal, non-commercial medication management purposes. You may not reproduce, distribute, modify, create derivative works of, or commercially exploit any part of the App without our express written permission.</p>
+    </div>
+
+    <!-- Section 11 -->
+    <div class="section reveal" id="s11">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Privacy</h2>
+      </div>
+      <p>Your use of MediMinder is also governed by our <a href="https://tinapaynamainit.github.io/mediminder-privacy/" style="color:var(--accent)">Privacy Policy</a>, which is incorporated into these Terms by reference. By using the App, you consent to the collection and use of your information as described in the Privacy Policy.</p>
+      <p>We handle your health-related data in accordance with the <strong>Data Privacy Act of 2012 (Republic Act No. 10173)</strong> of the Philippines. Your medication data is stored securely and is never sold to third parties.</p>
+    </div>
+
+    <!-- Section 12 -->
+    <div class="section reveal" id="s12">
+      <div class="section-header">
+        <div class="section-num">12</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>MediMinder integrates with the following third-party services, each governed by their own terms:</p>
+      <ul class="styled">
+        <li><strong>Supabase</strong> — Database and authentication infrastructure</li>
+        <li><strong>Google Gemini API</strong> — AI companion (MedCompanion) responses</li>
+        <li><strong>Expo / React Native</strong> — Application framework and push notification delivery</li>
+      </ul>
+      <p>We are not responsible for the availability, accuracy, or practices of any third-party service. Your use of third-party integrations is subject to their respective terms and privacy policies.</p>
+    </div>
+
+    <!-- Section 13 -->
+    <div class="section reveal" id="s13">
+      <div class="section-header">
+        <div class="section-num">13</div>
+        <h2>Disclaimers</h2>
+      </div>
+      <p>MediMinder is provided on an <strong>"as is" and "as available"</strong> basis without warranties of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, or non-infringement.</p>
+      <ul class="styled">
+        <li>We do not warrant that the App will be uninterrupted, error-free, or free of viruses or harmful components</li>
+        <li>We do not warrant the accuracy of any drug interaction, allergy, or safety information displayed in the App</li>
+        <li>We do not guarantee that push notifications will be delivered reliably on all devices and OS versions</li>
+        <li>We are not responsible for any decisions made based on information provided by the App or MedCompanion</li>
+      </ul>
+    </div>
+
+    <!-- Section 14 -->
+    <div class="section reveal" id="s14">
+      <div class="section-header">
+        <div class="section-num">14</div>
+        <h2>Limitation of Liability</h2>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p>To the fullest extent permitted by applicable law, MediMinder and its developers shall not be liable for any indirect, incidental, special, consequential, or punitive damages — including but not limited to damages for missed medication doses, adverse health outcomes, data loss, or loss of goodwill — arising out of or in connection with your use of the App.</p>
+      </div>
+      <p>Our total liability to you for any claim arising from your use of MediMinder shall not exceed the amount you paid, if any, to use the App in the twelve (12) months preceding the claim.</p>
+    </div>
+
+    <!-- Section 15 -->
+    <div class="section reveal" id="s15">
+      <div class="section-header">
+        <div class="section-num">15</div>
+        <h2>Indemnification</h2>
+      </div>
+      <p>You agree to indemnify, defend, and hold harmless MediMinder, its developers, and affiliates from and against any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or in any way connected with:</p>
+      <ul class="styled">
+        <li>Your use of or inability to use the App</li>
+        <li>Your violation of these Terms</li>
+        <li>Your violation of any third party's rights, including privacy rights</li>
+        <li>Any unauthorized access you grant to your account or medication data</li>
+      </ul>
+    </div>
+
+    <!-- Section 16 -->
+    <div class="section reveal" id="s16">
+      <div class="section-header">
+        <div class="section-num">16</div>
+        <h2>Changes to Terms</h2>
+      </div>
+      <p>We reserve the right to modify these Terms at any time. When we make changes, we will update the "Last updated" date at the top of this page. For significant changes, we will provide notice within the App.</p>
+      <p>Your continued use of MediMinder after any changes constitutes your acceptance of the revised Terms. If you do not agree with the updated Terms, you must stop using the App and may request deletion of your account.</p>
+    </div>
+
+    <!-- Section 17 -->
+    <div class="section reveal" id="s17">
+      <div class="section-header">
+        <div class="section-num">17</div>
+        <h2>Governing Law</h2>
+      </div>
+      <p>These Terms shall be governed by and construed in accordance with the laws of the <strong>Republic of the Philippines</strong>, without regard to its conflict of law provisions.</p>
+      <p>Any disputes arising from these Terms or your use of MediMinder shall be subject to the exclusive jurisdiction of the courts of the Philippines. You agree to submit to the personal jurisdiction of such courts and waive any objection to venue.</p>
+    </div>
+
+    <!-- Section 18 / Contact -->
+    <div class="section reveal" id="s18">
+      <div class="section-header">
+        <div class="section-num">18</div>
+        <h2>Contact Us</h2>
+      </div>
+      <p>If you have any questions, concerns, or requests regarding these Terms of Use, please reach out to us:</p>
+    </div>
+
+    <div class="contact-card reveal">
+      <div>
+        <h3>Get in touch</h3>
+        <p>We aim to respond within 3–5 business days</p>
+      </div>
+      <a href="mailto:support@mediminder.app" class="contact-link">
+        ✉️ support@mediminder.app
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 MediMinder · <a href="https://tinapaynamainit.github.io/mediminder-privacy/">Privacy Policy</a> · <a href="https://tinapaynamainit.github.io/mediminder-faq/">FAQ &amp; Guidelines</a> · <a href="https://tinapaynamainit.github.io/mediminder-delete/">Delete Account</a></p>
+    <p style="margin-top:0.5rem;">Built with ❤️ in the Philippines · MediMinder v1.3.5</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
